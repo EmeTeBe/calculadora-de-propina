@@ -12,19 +12,21 @@ Permite obtener el total por persona según el monto, porcentaje y cantidad de p
 ---
 
 ## ⚙️ Stack
-- **React + TypeScript** → UI dinámica y tipada  
-- **Tailwind CSS** → estilos responsivos  
-- **Vite** → entorno de desarrollo rápido  
-- **ESLint + Prettier** → código limpio y formateado  
+
+- **React + TypeScript** → UI dinámica y tipada
+- **Tailwind CSS** → estilos responsivos
+- **Vite** → entorno de desarrollo rápido
+- **ESLint + Prettier** → código limpio y formateado
 
 ---
 
 ## 🧩 Características
-- Hooks personalizados (`useTipCalculator`)  
-- Componentes reutilizables  
-- Helper para formatear moneda  
-- Datos locales (`data/db.ts`)  
-- Validación y renderizado reactivo  
+
+- Hooks personalizados (`useTipCalculator`)
+- Componentes reutilizables
+- Helper para formatear moneda
+- Datos locales (`data/db.ts`)
+- Validación y renderizado reactivo
 
 ---
 
@@ -44,3 +46,4 @@ pnpm install   # o npm install / yarn
 pnpm dev
 
 ![App Screenshot](./public/preview.png)
+```
