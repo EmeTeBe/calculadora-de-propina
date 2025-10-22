@@ -45,5 +45,5 @@ pnpm install   # o npm install / yarn
 # Ejecutar
 pnpm dev
 
-![App Screenshot](./public/preview.png)
+![App Screenshot](./preview.png)
 ```
