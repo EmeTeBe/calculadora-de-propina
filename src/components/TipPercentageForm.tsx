@@ -1,3 +1,4 @@
+import type { OrderActions } from "../reducers/order-reducer";
 import type { OrderItem } from "../types";
 
 const tipOptions = [
@@ -19,13 +20,13 @@ const tipOptions = [
 ];
 
 type TipPercentageFormProps = {
-  setTip: React.Dispatch<React.SetStateAction<number>>;
+  dispatch: React.ActionDispatch<[action: OrderActions]>;
   tip: number;
   order: OrderItem[];
 };
 
 export default function TipPercentageForm({
-  setTip,
+  dispatch,
   tip,
   order,
 }: TipPercentageFormProps) {
@@ -43,7 +44,12 @@ export default function TipPercentageForm({
               value={tipOption.value}
               checked={tip === tipOption.value}
               disabled={order.length === 0}
-              onChange={(e) => setTip(+e.target.value)}
+              onChange={(e) =>
+                dispatch({
+                  type: "set-tip",
+                  payload: { value: +e.target.value },
+                })
+              }
             />
           </div>
         ))}
