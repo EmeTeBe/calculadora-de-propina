@@ -1,12 +1,13 @@
+import { useReducer } from "react";
 import MenuItem from "./components/MenuItem";
 import OrderContents from "./components/OrderContents";
 import OrderTotal from "./components/OrderTotal";
 import TipPercentageForm from "./components/TipPercentageForm";
 import { menuItems } from "./data/db";
-import useOrder from "./hooks/useOrder";
+import { initialState, orderReducer } from "./reducers/order-reducer";
 
 function App() {
-  const { order, addItem, removeItem, tip, setTip, placeOrder } = useOrder();
+  const [state, dispatch] = useReducer(orderReducer, initialState);
 
   return (
     <>
@@ -20,17 +21,17 @@ function App() {
           <h2 className="text-3xl font-bold">Menú</h2>
           <div className="space-y-2 mt-6">
             {menuItems.map((item) => (
-              <MenuItem key={item.id} item={item} addItem={addItem} />
+              <MenuItem key={item.id} item={item} dispatch={dispatch} />
             ))}
           </div>
         </div>
         <div className="border border-dashed border-gray-400 p-5 rounded-lg space-y-5">
           <h2 className="md:text-center text-3xl font-bold">Consumos</h2>
-          <OrderContents order={order} removeItem={removeItem} />
+          <OrderContents order={state.order} dispatch={dispatch} />
 
-          <TipPercentageForm setTip={setTip} tip={tip} order={order} />
+          <TipPercentageForm dispatch={dispatch} tip={state.tip} order={state.order} />
 
-          <OrderTotal order={order} tip={tip} placeOrder={placeOrder} />
+          <OrderTotal order={state.order} tip={state.tip} dispatch={dispatch} />
         </div>
       </main>
     </>
